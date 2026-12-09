@@ -11,7 +11,7 @@
     "start": "node --enable-source-maps dist/index.js"
   },
   "dependencies": {
-    "@fastify/multipart": "^10.1.3",
+    "@fastify/multipart": "^10.1.9",
     "@fastify/static": "^11.0.0",
     "@hgmk/protocol": "workspace:*",
     "@sentry/node": "10.75.3",
@@ -27,6 +27,6 @@
     "esbuild": "0.28.2",
     "socket.io-client": "^4.8.4",
     "typescript": "^7.0.2",
-    "vitest": "^5.0.3"
+    "vitest": "^5.1.2"
   }
 }
