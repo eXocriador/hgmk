@@ -1,0 +1,74 @@
+# Quick start: cp .env.example .env, fill ADMIN_TOKEN and SESSION_SECRET (openssl rand -hex 32 each), then
+# `docker compose up --build`. Open http://localhost:3000 (the address in SITE_URL) and sign in at /login with
+# ADMIN_TOKEN. Behind a reverse proxy with TLS, set SITE_URL (https: the cookie becomes Secure) and TRUST_PROXY.
+
+name: hgmk-quickstart
+
+networks:
+  # app <-> postgres only; the database is never published.
+  db:
+    internal: true
+  # The published port of the app and its way out (weather and map tiles for the forecast league).
+  egress: {}
+
+volumes:
+  pgdata: {}
+  data: {}
+
+services:
+  postgres:
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: hgmk
+      # Reachable only on the internal `db` network; set your own in .env if that ever changes.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hgmk}
+      POSTGRES_DB: hgmk
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [db]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "hgmk", "-d", "hgmk"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Applies db/migrations, then exits; the app starts after it.
+  migrate:
+    build: .
+    image: hgmk
+    command: ["dbmate", "--no-dump-schema", "--wait", "-d", "db/migrations", "up"]
+    environment:
+      DATABASE_URL: postgresql://hgmk:${POSTGRES_PASSWORD:-hgmk}@postgres:5432/hgmk?sslmode=disable
+    networks: [db]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  app:
+    build: .
+    image: hgmk
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://hgmk:${POSTGRES_PASSWORD:-hgmk}@postgres:5432/hgmk?sslmode=disable
+      DATA_DIR: /app/data
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - data:/app/data
+      # With SITE_FILE=/app/site/site.json in .env (start from site.example.json):
+      # - ./site:/app/site:ro
+    networks: [db, egress]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

@@ -1,0 +1,371 @@
+/*
+ * Theme and primitives live in ./ui (tokens.css and the parts) on Tailwind 4.
+ * Here only what utilities can't express, plus product roles.
+ */
+@import "tailwindcss";
+@import "./ui/tokens.css";
+
+/*
+ * Self-hosted fonts, not Google Fonts: a student on mobile data doesn't wait on
+ * a third-party CDN, and no third party sees who opened the portal.
+ * Unbounded for headings and big numbers (PIN, points, date), Manrope for text.
+ * Both variable-weight, OFL; Cyrillic and Latin subsets only.
+ */
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("./fonts/manrope-cyrillic-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("./fonts/manrope-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Unbounded";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url("./fonts/unbounded-cyrillic-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Unbounded";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url("./fonts/unbounded-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+ * Product palette over ui/tokens.css: cool "water and sky" instead of the cream portfolio
+ * background. Accent is deep water (every button); `signal` is the sun: only
+ * what happens NOW (live game, PIN), so yellow keeps its weight.
+ * `deep` is the dark face band (sign-in, home header) in both themes.
+ */
+:root {
+  --surface-page: light-dark(#eef2f3, #0a1419);
+  --surface-sunken: light-dark(#e2e9eb, #060d11);
+  --surface-raised: light-dark(#ffffff, #0f1e26);
+  --surface-lift: light-dark(#e7eef0, #152832);
+  --surface-chip: light-dark(#dbe4e7, #1c3340);
+
+  --line: light-dark(rgb(12 40 54 / 0.1), rgb(255 255 255 / 0.08));
+  --line-strong: light-dark(rgb(12 40 54 / 0.2), rgb(255 255 255 / 0.15));
+
+  --text-primary: light-dark(#0c1d27, #e5eef2);
+  --text-secondary: light-dark(#445965, #a6b7c0);
+  --text-tertiary: light-dark(#556771, #8399a5);
+  --text-muted: light-dark(#a7b5bc, #3d5563);
+
+  --accent: light-dark(#09607b, #5cc3dd);
+  --accent-bright: light-dark(#075770, #86d6ea);
+  --on-accent: light-dark(#ffffff, #04202a);
+  --focus: var(--accent);
+  /* The base red, one step further from the surfaces: 4.5:1 on chip and on its own tag tint here. */
+  --critical: light-dark(#ac1a1a, #f47777);
+
+  --signal: light-dark(#f6bd16, #ffc83d);
+  --on-signal: #1f1500;
+  --signal-ink: light-dark(#7a5300, #ffc83d);
+
+  --deep: light-dark(#0b3443, #0d2631);
+  --deep-ink: #eaf5f8;
+  --deep-ink-secondary: #a9c6d0;
+  --deep-line: rgb(255 255 255 / 0.12);
+
+  /* Leaderboard medals: only a dot by the place; the text next to it is plain. */
+  --gold: #e0a800;
+  --silver: #9aa8b0;
+  --bronze: #c0763a;
+
+  /* In-game answer colours: saturated, white text in both themes. Roles are
+     numbered because they mean "option N", not a hue. */
+  --answer-1: #d1335b;
+  --answer-2: #a96500;
+  --answer-3: #1e864a;
+  --answer-4: #2f5fd0;
+  --answer-5: #7a3fc2;
+  --answer-6: #0d7f86;
+
+  /* Valentine box (14 February): rose only inside that section, its home slot and projector. */
+  --rose: light-dark(#b0174a, #ff7096);
+  --rose-bright: light-dark(#8f0f3a, #ff9bb5);
+  --on-rose: light-dark(#ffffff, #2b0613);
+  --rose-soft: light-dark(#fbe4eb, #2a0e19);
+  --rose-line: light-dark(rgb(176 23 74 / 0.22), rgb(255 112 150 / 0.24));
+  --stage: light-dark(#fff3f6, #14070e);
+  --stage-ink: light-dark(#2a0b17, #fdebf0);
+  --stage-ink-secondary: light-dark(#7d4458, #cfa3b1);
+}
+
+@theme inline {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Unbounded", "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-signal: var(--signal);
+  --color-on-signal: var(--on-signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-deep: var(--deep);
+  --color-deep-ink: var(--deep-ink);
+  --color-deep-ink-secondary: var(--deep-ink-secondary);
+  --color-deep-line: var(--deep-line);
+  --color-gold: var(--gold);
+  --color-silver: var(--silver);
+  --color-bronze: var(--bronze);
+
+  --color-answer-1: var(--answer-1);
+  --color-answer-2: var(--answer-2);
+  --color-answer-3: var(--answer-3);
+  --color-answer-4: var(--answer-4);
+  --color-answer-5: var(--answer-5);
+  --color-answer-6: var(--answer-6);
+
+  --color-rose: var(--rose);
+  --color-rose-bright: var(--rose-bright);
+  --color-on-rose: var(--on-rose);
+  --color-rose-soft: var(--rose-soft);
+  --color-rose-line: var(--rose-line);
+  --color-stage: var(--stage);
+  --color-stage-ink: var(--stage-ink);
+  --color-stage-ink-secondary: var(--stage-ink-secondary);
+}
+
+html {
+  background: var(--surface-page);
+  /* Scrollbar doesn't appear/disappear between short and long pages, or the
+     centred layout jumps sideways on every navigation. */
+  scrollbar-gutter: stable;
+}
+
+/* Motion: one character site-wide, short (<=350 ms), eased, no bounce.
+   With reduced motion requested there is none at all. */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Server content fades in; children staggered. */
+.fade-in > * {
+  animation: fade-up 0.35s var(--ease-out) both;
+}
+.fade-in > :nth-child(2) { animation-delay: 40ms; }
+.fade-in > :nth-child(3) { animation-delay: 80ms; }
+.fade-in > :nth-child(n + 4) { animation-delay: 120ms; }
+
+/* Week chart bars grow from their middle once, on load. */
+@keyframes bar-in {
+  from { transform: scaleY(0.15); opacity: 0; }
+}
+.week-bar { animation: bar-in 0.5s var(--ease-out) both; }
+
+/* List items: first eight cascade, the rest together. */
+.stagger > * {
+  animation: fade-up 0.4s var(--ease-out) both;
+}
+.stagger > :nth-child(1) { animation-delay: 0ms; }
+.stagger > :nth-child(2) { animation-delay: 35ms; }
+.stagger > :nth-child(3) { animation-delay: 70ms; }
+.stagger > :nth-child(4) { animation-delay: 105ms; }
+.stagger > :nth-child(5) { animation-delay: 140ms; }
+.stagger > :nth-child(6) { animation-delay: 175ms; }
+.stagger > :nth-child(7) { animation-delay: 210ms; }
+.stagger > :nth-child(n + 8) { animation-delay: 245ms; }
+
+@keyframes shimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+.skeleton {
+  background: linear-gradient(100deg, var(--surface-sunken) 30%, var(--surface-lift) 50%, var(--surface-sunken) 70%) 0 0 / 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+}
+
+/* Digits in tables and counters don't jump. */
+.tabular-nums,
+.font-display {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Isobars, the equal-pressure lines of a synoptic map: the college's motif
+ * instead of an abstract gradient. Only on the dark `deep` band.
+ */
+.isobars {
+  background-color: var(--deep);
+  background-image:
+    radial-gradient(120% 90% at 100% 0%, rgb(92 195 221 / 0.22), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360' fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1.2'%3E%3Cpath d='M-20 300C80 250 140 320 240 280S400 170 500 200 620 260 680 230'/%3E%3Cpath d='M-20 250C90 200 150 270 250 230S400 120 510 150 630 210 680 180'/%3E%3Cpath d='M-20 200C100 150 170 220 260 180S410 70 520 100 640 160 680 130'/%3E%3Cpath d='M-20 150C110 100 190 170 280 130S420 20 530 50 650 110 680 80'/%3E%3Cpath d='M-20 100C120 50 210 120 300 80S430 -30 540 0'/%3E%3Ccircle cx='470' cy='300' r='38'/%3E%3Ccircle cx='470' cy='300' r='70'/%3E%3Ccircle cx='470' cy='300' r='104'/%3E%3C/svg%3E");
+  background-size: auto, 640px 360px;
+  background-position: 0 0, right -80px bottom -40px;
+  color: var(--deep-ink);
+}
+
+/* Markdown text: announcements, guide, descriptions. */
+.prose-hgmk {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.prose-hgmk > * + * { margin-top: 0.8em; }
+.prose-hgmk h1, .prose-hgmk h2 { font-size: 1.2rem; font-weight: 700; margin-top: 1.4em; letter-spacing: -0.01em; }
+.prose-hgmk h3 { font-size: 1.05rem; font-weight: 700; margin-top: 1.1em; }
+.prose-hgmk > :first-child { margin-top: 0; }
+.prose-hgmk strong { font-weight: 700; color: var(--text-primary); }
+.prose-hgmk a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.prose-hgmk ul { list-style: disc; padding-left: 1.3em; }
+.prose-hgmk ol { list-style: decimal; padding-left: 1.3em; }
+.prose-hgmk li::marker { color: var(--text-tertiary); }
+.prose-hgmk li + li { margin-top: 0.3em; }
+.prose-hgmk blockquote { border-left: 3px solid var(--accent); padding-left: 0.9em; color: var(--text-secondary); }
+.prose-hgmk code { background: var(--surface-chip); border-radius: 4px; padding: 0.1em 0.35em; font-size: 0.9em; }
+.prose-hgmk table { width: 100%; border-collapse: collapse; font-size: 0.95em; }
+.prose-hgmk th, .prose-hgmk td { border-bottom: 1px solid var(--line); padding: 0.5em 0.6em 0.5em 0; text-align: left; }
+.prose-hgmk th { color: var(--text-tertiary); font-weight: 600; }
+.prose-hgmk img { max-width: 100%; border-radius: 0.75rem; }
+.prose-hgmk hr { border-color: var(--line); }
+
+/* Leaflet in dark theme: controls on a light background stay readable. */
+.leaflet-container { font: inherit; background: var(--surface-sunken); }
+
+/* Halloween: cursed manor.
+ * Event quiz styling (`quizzes.theme = 'halloween'`). Always dark regardless of
+ * system theme: night, fog, candles. Accent is candle flame, `signal` is pumpkin.
+ * Answer colours are muted, in a gothic palette. */
+.theme-halloween {
+  color-scheme: dark;
+  --surface-page: #0a070f;
+  --surface-sunken: #07050b;
+  --surface-raised: rgb(22 15 29 / 0.88);
+  --surface-lift: #21162b;
+  --surface-chip: #2b1d38;
+  --line: rgb(255 180 110 / 0.13);
+  --line-strong: rgb(255 180 110 / 0.25);
+  --text-primary: #f5ebe0;
+  --text-secondary: #c9b7a8;
+  --text-tertiary: #968393;
+  --text-muted: #4b3a50;
+  --accent: #ff8c2e;
+  --accent-bright: #ffb366;
+  --on-accent: #1a0b00;
+  --focus: #ff8c2e;
+  --signal: #ff7e1f;
+  --on-signal: #1a0b00;
+  --signal-ink: #ffb366;
+  --answer-1: #961b3c;
+  --answer-2: #b55410;
+  --answer-3: #2a7846;
+  --answer-4: #4c2c92;
+  --answer-5: #6e2263;
+  --answer-6: #186964;
+  background: #0a070f;
+  color: var(--text-primary);
+}
+.theme-halloween .font-display { letter-spacing: 0.01em; }
+.hw-glow { text-shadow: 0 0 22px rgb(255 140 46 / 0.5), 0 0 2px rgb(255 210 150 / 0.5); }
+.hw-card {
+  background: linear-gradient(180deg, rgb(30 20 40 / 0.92), rgb(16 11 22 / 0.94));
+  border: 1px solid rgb(255 160 80 / 0.18);
+  box-shadow: 0 24px 64px -20px rgb(0 0 0 / 0.85), inset 0 1px 0 rgb(255 210 160 / 0.08);
+  backdrop-filter: blur(8px);
+}
+
+/* Backdrop: sky, moon, fog, bats, manor silhouette. Below content and
+   unclickable; motion stops with everything else under prefers-reduced-motion. */
+.hw-sky {
+  background:
+    radial-gradient(60% 45% at 78% 12%, rgb(120 70 160 / 0.28), transparent 70%),
+    radial-gradient(90% 60% at 50% 110%, rgb(255 110 30 / 0.16), transparent 70%),
+    linear-gradient(180deg, #120a1c 0%, #0b0710 55%, #07040a 100%);
+}
+@keyframes hw-moon { 0%, 100% { box-shadow: 0 0 60px 12px rgb(255 226 170 / 0.25); } 50% { box-shadow: 0 0 90px 22px rgb(255 226 170 / 0.38); } }
+.hw-moon {
+  background: radial-gradient(circle at 38% 36%, #fff6dc 0%, #f3dfae 45%, #c9ab72 100%);
+  animation: hw-moon 6s ease-in-out infinite;
+}
+@keyframes hw-fog { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.hw-fog {
+  width: 200%;
+  background:
+    radial-gradient(40% 60% at 15% 60%, rgb(190 170 210 / 0.10), transparent 70%),
+    radial-gradient(35% 50% at 45% 70%, rgb(190 170 210 / 0.08), transparent 70%),
+    radial-gradient(40% 60% at 65% 60%, rgb(190 170 210 / 0.10), transparent 70%),
+    radial-gradient(35% 50% at 95% 70%, rgb(190 170 210 / 0.08), transparent 70%);
+  animation: hw-fog 60s linear infinite;
+}
+.hw-fog.slow { animation-duration: 95s; opacity: 0.8; }
+@keyframes hw-bat {
+  0% { transform: translate(-10vw, 0) scale(var(--s, 1)); }
+  25% { transform: translate(25vw, -6vh) scale(var(--s, 1)); }
+  50% { transform: translate(55vw, 3vh) scale(var(--s, 1)); }
+  75% { transform: translate(85vw, -4vh) scale(var(--s, 1)); }
+  100% { transform: translate(115vw, 2vh) scale(var(--s, 1)); }
+}
+@keyframes hw-flap { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.35); } }
+.hw-bat { animation: hw-bat var(--d, 18s) linear infinite; animation-delay: var(--delay, 0s); }
+.hw-bat > svg { animation: hw-flap 0.28s ease-in-out infinite; transform-origin: 50% 40%; }
+@keyframes hw-window { 0%, 100% { opacity: 0.25; } 8%, 40% { opacity: 1; } 45% { opacity: 0.4; } 50%, 70% { opacity: 0.95; } }
+.hw-window { animation: hw-window var(--d, 7s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+@keyframes hw-lightning { 0%, 92%, 100% { opacity: 0; } 93% { opacity: 0.55; } 94% { opacity: 0.05; } 95.5% { opacity: 0.35; } 97% { opacity: 0; } }
+.hw-lightning { background: rgb(210 200 255 / 0.5); animation: hw-lightning 13s linear infinite; mix-blend-mode: screen; }
+
+/* Candle: the flame flickers; when out, only the wick and smoke. */
+@keyframes hw-flicker {
+  0%, 100% { transform: scale(1, 1) rotate(-1deg); opacity: 1; }
+  25% { transform: scale(0.92, 1.08) rotate(2deg); opacity: 0.92; }
+  50% { transform: scale(1.05, 0.95) rotate(-2deg); opacity: 1; }
+  75% { transform: scale(0.96, 1.04) rotate(1deg); opacity: 0.95; }
+}
+.hw-flame {
+  transform-origin: 50% 100%;
+  animation: hw-flicker 0.9s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgb(255 160 60 / 0.9));
+}
+
+/* Answer: correct is a warm flash, wrong is a shake and a red vignette. */
+@keyframes hw-shake { 0%, 100% { transform: none; } 20% { transform: translateX(-7px) rotate(-0.6deg); } 40% { transform: translateX(6px) rotate(0.5deg); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+.hw-shake { animation: hw-shake 0.5s ease-in-out both; }
+@keyframes hw-vignette { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 0; } }
+.hw-vignette { animation: hw-vignette 1.4s ease-out both; }
+
+/* Ghost: whoever stayed in the manor is pale and drifts slowly. */
+@keyframes hw-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.hw-ghost { animation: hw-float 3.2s ease-in-out infinite; filter: grayscale(1) brightness(1.3) drop-shadow(0 0 18px rgb(200 210 255 / 0.55)); opacity: 0.75; }
+@keyframes hw-text-flicker { 0%, 100% { opacity: 1; } 41% { opacity: 1; } 42% { opacity: 0.3; } 43% { opacity: 1; } 47% { opacity: 0.5; } 48% { opacity: 1; } }
+.hw-text-flicker { animation: hw-text-flicker 4s linear infinite; }
+
+/* Valentine projector: a soft glow behind the card, warmer in the dark. */
+.valentine-stage {
+  background:
+    radial-gradient(60% 55% at 50% 42%, light-dark(rgb(255 255 255 / 0.9), rgb(176 23 74 / 0.22)), transparent 70%),
+    radial-gradient(40% 40% at 12% 90%, light-dark(rgb(176 23 74 / 0.08), rgb(255 112 150 / 0.08)), transparent 70%),
+    var(--stage);
+  color: var(--stage-ink);
+}
+.valentine-text { overflow-wrap: anywhere; white-space: pre-line; }

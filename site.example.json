@@ -1,0 +1,9 @@
+{
+  "name": "Example School Portal",
+  "shortName": "Portal",
+  "wordmark": ["Example", "School"],
+  "description": "Live quizzes, a forecast league, announcements and events of Example School.",
+  "locale": "uk_UA",
+  "contactEmail": "portal@example.com",
+  "league": { "city": "Lviv", "latitude": 49.8397, "longitude": 24.0297, "timezone": "Europe/Kyiv" }
+}

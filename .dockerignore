@@ -1,0 +1,16 @@
+# Only what the Dockerfile reads goes into the build context: sources, manifests, the lockfile, the licence.
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+.git
+.github
+.env
+.env.*
+data
+docs
+# The Playwright smoke runs in its own container (e2e/run.sh), never in the image.
+e2e
+test-results
+playwright-report
+*.md
+compose.yaml

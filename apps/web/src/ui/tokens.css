@@ -1,0 +1,114 @@
+/*
+ * The token sheet: the palette by role, light and dark in one declaration, published into Tailwind 4's utility
+ * namespace. Imported by src/styles.css right after Tailwind; the product palette in styles.css overrides the
+ * `:root` colours below.
+ *
+ *   @import "tailwindcss";
+ *   @import "./ui/tokens.css";
+ *
+ * Rules:
+ *  1. A token is named for its role, never for its hue: `--critical`, not `--red`.
+ *  2. One value, one holder. Two roles may share a colour, but only one writes the literal; the other says
+ *     `var(--that)`.
+ *  3. A name must have a wearer in both layers: `:root` holds the colours, `@theme inline` publishes them as
+ *     utilities (`bg-raised`, `text-ink-secondary`).
+ *
+ * Every colour is `light-dark(<light>, <dark>)`, and the scheme is picked by `color-scheme` (`light dark` follows the
+ * operating system). `light-dark()` needs Safari 17.5 / Chrome 123 / Firefox 120; below that a colour computes to
+ * nothing and the page is readable but unstyled. src/tokens.test.ts checks the contrast of every text and surface
+ * pair in both themes.
+ */
+
+@theme inline {
+  /* Surfaces: the ground, a well below it, a card above it, the hover step, a chip, and the scrim under a dialog. */
+  --color-page: var(--surface-page);
+  --color-sunken: var(--surface-sunken);
+  --color-raised: var(--surface-raised);
+  --color-lift: var(--surface-lift);
+  --color-chip: var(--surface-chip);
+  --color-scrim: var(--surface-scrim);
+
+  /* Hairlines, named for what the utility does (`border-line`). */
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  /* The text ladder. The key is `ink`, so the utility reads `text-ink-secondary`. Step down a rung for supporting
+     detail instead of adding a border. `ink-muted` is for "off" controls and placeholders only. */
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-tertiary: var(--text-tertiary);
+  --color-ink-muted: var(--text-muted);
+
+  /* Accent: "on", primary action, selection. Opacity modifiers make the soft forms (`bg-accent/15`). */
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-on-accent: var(--on-accent);
+  --color-focus: var(--focus);
+
+  /* Status. */
+  --color-ok: var(--ok);
+  --color-caution: var(--caution);
+  --color-critical: var(--critical);
+  --color-on-critical: var(--on-critical);
+}
+
+@theme {
+  /* Two corners: controls (buttons, inputs, menu items) and surfaces (cards, dialogs, menus). */
+  --radius-control: 0.5rem;
+  --radius-surface: 0.75rem;
+
+  /* Elevation. The shadow colour switches with the scheme: faint and warm in light, deep in dark. */
+  --shadow-raised: 0 1px 2px light-dark(rgb(60 45 20 / 0.06), rgb(0 0 0 / 0.32));
+  --shadow-float: 0 4px 12px light-dark(rgb(60 45 20 / 0.08), rgb(0 0 0 / 0.32)),
+    0 16px 40px light-dark(rgb(60 45 20 / 0.1), rgb(0 0 0 / 0.4));
+  --shadow-modal: 0 8px 24px light-dark(rgb(60 45 20 / 0.1), rgb(0 0 0 / 0.36)),
+    0 32px 80px light-dark(rgb(60 45 20 / 0.12), rgb(0 0 0 / 0.5));
+  /* A card that stands on the page (the sign-in): an edge and a little depth, no halo. */
+  --shadow-card: 0 1px 2px light-dark(rgb(60 45 20 / 0.08), rgb(0 0 0 / 0.3)),
+    0 6px 16px light-dark(rgb(60 45 20 / 0.06), rgb(0 0 0 / 0.2));
+}
+
+/* Base palette; src/styles.css overrides most of it with the product's own colours. */
+:root {
+  color-scheme: light dark;
+
+  /* surfaces */
+  --surface-page: light-dark(#f4efe3, #161618);
+  --surface-sunken: light-dark(#e9e3d6, #0a0a0b);
+  --surface-raised: light-dark(#fbf7ec, #1f1f22);
+  --surface-lift: light-dark(#ece6d6, #28282c);
+  --surface-chip: light-dark(#e2dcc9, #34343a);
+  --surface-scrim: light-dark(rgb(21 18 12 / 0.35), rgb(0 0 0 / 0.55));
+
+  /* lines */
+  --line: light-dark(rgb(60 45 20 / 0.12), rgb(255 255 255 / 0.09));
+  --line-strong: light-dark(rgb(60 45 20 / 0.2), rgb(255 255 255 / 0.15));
+
+  /* text */
+  --text-primary: light-dark(#15120c, #ededee);
+  --text-secondary: light-dark(#6a6052, #a8a8ad);
+  --text-tertiary: light-dark(#736a5c, #8f8f98);
+  --text-muted: light-dark(#c0b7a4, #4a4a52);
+
+  /* accent */
+  --accent: light-dark(#4f5d7a, #9aa6c0);
+  --accent-bright: light-dark(#434f69, #b3bcd2);
+  /* Ink on an accent fill. Light: the fill is dark, so white. Dark: the fill is pale, so the sunken ground. */
+  --on-accent: light-dark(#ffffff, var(--surface-sunken));
+  /* The focus ring is the accent: one colour says "here" everywhere. */
+  --focus: var(--accent);
+
+  /* status */
+  --ok: light-dark(#166534, #22c55e);
+  --caution: light-dark(#92400e, #f59e0b);
+  --critical: light-dark(#b91c1c, #f26464);
+  /* Same pair as `--on-accent`, so it reads it. */
+  --on-critical: var(--on-accent);
+}
+
+@layer base {
+  body {
+    background-color: var(--surface-page);
+    color: var(--text-primary);
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "hgmk-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Playwright smoke, run only in a container (e2e/run.sh). Outside the pnpm workspace: it is not part of the image.",
+  "devDependencies": {
+    "@playwright/test": "1.64.0",
+    "@types/node": "^24"
+  }
+}

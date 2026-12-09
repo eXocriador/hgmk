@@ -1,0 +1,163 @@
+/** Ukrainian copy of the Arena: the player's phone, the solo quiz, the host's projector and their shared parts. */
+
+/** Words more than one Arena screen uses. */
+export const common = {
+  toHome: 'На головну',
+  error: 'Помилка',
+  thanks: 'Дякуємо за відповідь!',
+  right: 'Правильно!',
+  notThisTime: 'Не цього разу',
+  late: 'Час вийшов',
+  almost: (pct: number) => `Майже: ${pct}%`,
+  correctAnswer: 'Правильна відповідь',
+  questionOf: (n: number, of: number) => `Питання ${n} з ${of}`,
+  /** "of 24 · 1 200 points" under a place. */
+  ofTotal: (total: number, points: string) => `з ${total} · ${points} балів`,
+  place: (place: number) => `${place} місце`,
+  /** " of 8" after a bold count. */
+  of: (n: number | undefined) => ` з ${n}`,
+  /** The server's answer to a question already counted (a double tap, a second tab). */
+  stale: /позаду/,
+  /** The ack timeout of a socket call. */
+  noAnswer: "Сервер не відповів. Перевірте зв'язок.",
+  mapLoading: 'Мапа завантажується…',
+} as const;
+
+/** The player's phone in a hosted game (`/play/:pin`). */
+export const play = {
+  otherPin: 'Інший PIN',
+  joining: 'Заходимо в гру…',
+  noConnection: "Немає з'єднання",
+  offline: "Немає з'єднання…",
+  youJoin: 'Ви заходите в гру',
+  play: 'Грати',
+  noSignUp: "Без реєстрації. Цей телефон запам'ятає вас — бали підуть у рейтинг сезону.",
+  whichTeam: 'За яку команду граєте?',
+  team: 'Команда',
+  pickTeam: '— оберіть —',
+  pickGame: 'Оберіть гру',
+  inLobby: (n: number) => `Уже в лобі: ${n}`,
+  startsSoon: 'Гра от-от почнеться',
+  keepOpen: 'Не закривайте сторінку: щойно ведучий відкриє гру, вона пустить вас сама.',
+  havePin: 'Маю PIN гри',
+  pinLabel: 'PIN гри',
+  next: 'Далі',
+  inGame: 'Ви в грі!',
+  watchScreen: 'Дивіться на екран — ведучий от-от почне.',
+  teamIs: (team: string) => `Команда: ${team}`,
+  players: (n: number) => `Гравців: ${n}`,
+  leave: 'Вийти',
+  getReady: 'Приготуйтесь…',
+  accepted: 'Відповідь прийнято',
+  waiting: 'Чекаємо на інших… ',
+  seconds: (n: number) => `${n} с`,
+  yourPlace: 'Ваше місце',
+  over: 'Гру завершено',
+  correctAnswers: 'Правильних відповідей: ',
+  overall: 'Загальний рейтинг',
+  sameName: 'Ваш рейтинг сезону, вікторини для тренування і ліга синоптиків — під цим самим іменем.',
+  anotherGame: 'Інша гра',
+  youAre: (rank: number, total: number, points: string) => `Ви ${rank}-і з ${total} · ${points} балів`,
+} as const;
+
+/** The event's solo quiz (`/play` without a PIN) and its live leaderboard (`/play/top`). */
+export const solo = {
+  retry: 'Спробувати ще',
+  quiz: 'Вікторина',
+  questionForms: ['питання', 'питання', 'питань'],
+  rules: (count: number, questions: string) => `${count} ${questions} · на кожне 20–25 секунд · що швидше, то більше балів`,
+  enterManor: 'Увійти в маєток',
+  start: 'Почати',
+  opensAt: (time: string) => `Відкриється о ${time}`,
+  oneTry: 'Без реєстрації. Одна спроба — бали йдуть у загальний рейтинг.',
+  summary: 'Підсумок',
+  next: (n: number, of: number) => `Далі · ${n} з ${of}`,
+  placeOf: (place: number, total: number, points: string) => `${place} місце з ${total} · ${points} балів`,
+  rename: "Змінити ім'я",
+  correct: 'Правильних: ',
+  sameName: 'Ліга синоптиків, інші вікторини й рейтинг сезону — під цим самим іменем.',
+  save: 'Зберегти',
+  you: 'це ви',
+  playing: (n: number, of: number) => `грає ${n}/${of}`,
+  escaped: 'вибрався',
+  stayed: 'лишився в маєтку',
+  board: 'Рейтинг',
+  playToo: 'Грайте теж:',
+  participants: (n: number) => `Учасників: ${n}`,
+  escapedCount: ' Вибралися: ',
+  stayedCount: ' Лишилися в маєтку: ',
+  nobodyYet: 'Поки ніхто не грав — скануйте QR.',
+} as const;
+
+/** The host's screen, which is also the projector (`/host/:gameId`). */
+export const host = {
+  /** The fullscreen key on a Ukrainian layout (the F key types "а"). */
+  fullscreenKeys: ['а', 'А'],
+  toArena: 'До Арени',
+  connecting: 'Підключення…',
+  start: 'Почати',
+  showOptions: 'Показати варіанти',
+  closeAnswers: 'Закрити відповіді',
+  results: 'Підсумки',
+  table: 'Таблиця',
+  nextQuestion: 'Наступне питання',
+  players: (n: number) => `· гравців ${n}`,
+  connectionLost: "з'єднання втрачено…",
+  fullscreen: 'На весь екран (F)',
+  confirmClose: 'Закрити гру?',
+  confirmEnd: 'Завершити гру зараз? Результати збережуться.',
+  end: 'Завершити',
+  toReview: 'До розбору гри',
+  scan: 'Скануйте QR — і ви в грі. Або ',
+  andPin: ' і PIN',
+  teams: (teams: string) => `Командна гра: ${teams}`,
+  joined: (n: number) => `Приєдналися: ${n}`,
+  waitingFirst: 'чекаємо на першого…',
+  kick: (name: string) => `Вилучити ${name}`,
+  answered: 'відповіли',
+  typeNumber: (unit: string | null) => `Введіть число на телефоні${unit ? ` (${unit})` : ''}`,
+  placeMark: 'Поставте позначку на мапі в телефоні',
+  typeWord: 'Напишіть слово на телефоні',
+  rightIs: 'Правильно: ',
+  top5: 'Топ-5',
+  teamsTitle: 'Команди',
+  winners: 'Переможці',
+} as const;
+
+/** Answer inputs, the timer and the reveal charts (`arena/parts.tsx`, `arena/podium.tsx`). */
+export const parts = {
+  left: (n: number) => `Залишилось ${n} с`,
+  answerN: (n: number) => `Відповісти (${n})`,
+  estimate: 'Ваша оцінка',
+  answer: 'Відповісти',
+  tapMap: 'Торкніться мапи, щоб поставити позначку',
+  up: 'Вище',
+  down: 'Нижче',
+  words: 'Одне-два слова',
+  send: 'Надіслати',
+  mapMark: 'позначка на мапі',
+  hallAccuracy: (pct: number) => `Середня точність залу: ${pct}%`,
+  answers: (n: number) => `Відповідей: ${n}`,
+  median: (value: string) => ` · медіана залу ${value}`,
+  nobody: 'Ніхто не відповів.',
+  members: (n: number) => `${n} гр.`,
+} as const;
+
+/** The Halloween quest finale ("cursed manor"). */
+export const halloween = {
+  keys: (found: number, need: number) => `Ключі: ${found} з ${need}`,
+  finale: 'Проклятий маєток · фінал',
+  ruleBefore: 'Щоб вибратися з маєтку, дайте правильну відповідь хоча б на ',
+  ruleCount: (need: number, scored: number) => `${need} з ${scored}`,
+  ruleAfter: ' питань. Інакше залишитесь тут назавжди.',
+  rightKey: 'Правильно · +1 ключ',
+  late: 'Час вийшов',
+  wrong: 'Неправильно',
+  escapedBadge: ' Втеча вдалася',
+  stayedBadge: ' Маєток не відпустив',
+  escapedTitle: 'Ви вибралися з маєтку!',
+  escapedText: (correct: number, scored: number) => `Ви відповіли правильно на ${correct} з ${scored} питань і відімкнули вихід.`,
+  stayedTitle: 'Ви залишились у маєтку назавжди',
+  stayedText: (need: number, correct: number, scored: number) =>
+    `Для виходу потрібно було ${need} правильних відповідей, у вас — ${correct} з ${scored}.`,
+} as const;

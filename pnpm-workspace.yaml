@@ -1,0 +1,37 @@
+# packages/* know nothing of the product; apps/* assemble them: a module is a
+# factory with explicit config; only apps/api/src/env.ts reads process.env.
+packages:
+  - 'packages/*'
+  - 'apps/*'
+
+# Store packages are copied, not hard-linked: with a store shared between users, a hard link would make every
+# node_modules file the store's own inode, and an install as another user fails on its chmod.
+packageImportMethod: copy
+
+# esbuild installs its binary in postinstall; it is the only package allowed to run an install script.
+allowBuilds:
+  esbuild: true
+
+# Supply chain: a version is installed only after it has been public for 7 days.
+minimumReleaseAge: 10080
+minimumReleaseAgeExclude:
+  # 2026-12-01: in the lock before the 7-day rule (published 2026-11-26); drop this line after 2026-12-03.
+  - '@fastify/static@11.0.0'
+  - lucide-react@1.55.0
+  - framer-motion@14.1.0
+  - motion-dom@14.1.0
+  - motion-utils@14.1.0
+  - motion@14.1.0
+# A transitive dependency never comes from a git URL or a tarball, only from the registry.
+blockExoticSubdeps: true
+# A package whose new version drops the provenance or trusted publishing its earlier versions had is refused.
+trustPolicy: no-downgrade
+# 2026-12-01: undici-types 6.21.0 (via @types/node, types only, never runs) lost the provenance 6.20 had; types-only, kept.
+trustPolicyExclude:
+  - 'undici-types@6.21.0'
+# 2026-12-02: socket.io 4.8.4 (newest) still resolves engine.io 6.6.11 (GHSA-v775-f652-7rv6, fixed in 6.6.12) and
+# ws 8.21.3 (GHSA-37g9-w4hg-h9qr, fixed in 8.23.0); engine.io-client 6.6.8 (newest) pins ws ~8.21.0. Drop these
+# lines once socket.io and socket.io-client ship with the fixed versions.
+overrides:
+  engine.io: ^6.6.12
+  ws: ^8.23.0

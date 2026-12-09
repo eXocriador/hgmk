@@ -1,0 +1,52 @@
+hgmk
+Copyright (c) 2026 eXocriador. Licensed under the MIT License (LICENSE).
+
+This repository includes or ships third-party work under its own licence:
+
+- The live game architecture of the Arena (PIN lobby, question phases, reconnecting by a browser key, ending a
+  question early, scoring of multiple-choice answers) is adapted from Rahoot (https://github.com/Ralex91/Rahoot,
+  commit 277a338), Copyright (c) 2024 Ralex, MIT License (text below). The code was rewritten for this project's
+  question model and state snapshots: apps/api/src/arena/, packages/protocol/src/game.ts and scoring.ts.
+- Unbounded font (apps/web/src/fonts/unbounded-*.woff2), Copyright 2022 The Unbounded Project Authors
+  (https://github.com/googlefonts/unbounded), and Manrope font (apps/web/src/fonts/manrope-*.woff2), Copyright 2018
+  The Manrope Project Authors (https://github.com/sharanda/manrope). Variable woff2 files from
+  @fontsource-variable 5.3.0, Cyrillic and Latin subsets only. SIL Open Font License 1.1:
+  apps/web/public/fonts/OFL.txt.
+
+Data and services used at run time, not part of this repository:
+
+- Map tiles of map questions: OpenStreetMap (https://www.openstreetmap.org/copyright), data (c) OpenStreetMap
+  contributors, Open Database License. The server fetches tiles from tile.openstreetmap.org and caches them, under
+  the OSM tile usage policy (a User-Agent with a contact address: CONTACT_EMAIL); the map shows the attribution.
+- Weather of the forecast league: Open-Meteo (https://open-meteo.com), data under CC BY 4.0. The free API is for
+  non-commercial use; a commercial deployment needs an Open-Meteo plan.
+
+Used as dependencies, not modified and not copied into this repository:
+
+- Every npm package the web app ships to the browser is listed with its licence text in
+  /third-party-licenses.txt, generated at image build (scripts/notices.mjs).
+
+--------------------------------------------------------------------------------
+Rahoot licence:
+
+MIT License
+
+Copyright (c) 2024 Ralex
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

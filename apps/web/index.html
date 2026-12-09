@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="%SITE_LANG%">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>%SITE_TITLE%</title>
+    <meta name="description" content="%SITE_DESCRIPTION%" />
+    <!-- The brand before GET /api/site answers (src/lib/site.ts); the server fills these placeholders at serve time. -->
+    <meta name="site-short-name" content="%SITE_SHORT_NAME%" />
+    <meta name="site-wordmark-1" content="%SITE_WORDMARK_1%" />
+    <meta name="site-wordmark-2" content="%SITE_WORDMARK_2%" />
+    <style>html{background:#eef2f3}@media (prefers-color-scheme:dark){html{background:#0a1419}}</style>
+    <!-- The faces every first screen draws with (Ukrainian text and its Latin digits and punctuation, Unbounded headings and wordmark); Vite rewrites the paths to the hashed assets. -->
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/manrope-cyrillic-wght-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/unbounded-cyrillic-wght-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/manrope-latin-wght-normal.woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="%SITE_NAME%" />
+    <meta property="og:locale" content="%SITE_LOCALE%" />
+    <meta property="og:title" content="%SITE_TITLE%" />
+    <meta property="og:description" content="%SITE_OG_DESCRIPTION%" />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:image" content="%SITE_OG_IMAGE%" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
