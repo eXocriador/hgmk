@@ -146,7 +146,7 @@ function PracticeList() {
                   key={q.id}
                   href={`/arena/practice/${q.id}`}
                   className={cn(
-                    'group grid content-start gap-3 rounded-surface border border-line bg-raised p-5 shadow-raised transition hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-float',
+                    'group grid content-start gap-3 rounded-surface border border-line bg-raised p-5 shadow-raised transition-colors duration-150 hover:border-accent/60 hover:bg-lift focus-visible:border-accent/60 focus-visible:bg-lift',
                     hw && 'theme-halloween hw-card border-[#ff8a2b]/30 hover:border-[#ff8a2b]/60',
                   )}
                 >

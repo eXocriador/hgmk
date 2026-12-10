@@ -124,7 +124,7 @@ function ValentineBanner({ box }: { box: NonNullable<Home['valentines']> }) {
       className="group -mb-4 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-surface bg-rose px-5 py-4 text-on-rose shadow-raised transition-[filter,transform] duration-150 hover:brightness-105 active:scale-[0.99]"
     >
       <span className="grid size-10 shrink-0 place-items-center rounded-full bg-on-rose/15">
-        <Heart className="size-5 transition-transform duration-200 group-hover:scale-110" fill="currentColor" />
+        <Heart className="size-5" fill="currentColor" />
       </span>
       <span className="grid min-w-0 grow">
         <strong className="text-lg font-bold">{vt.homeTitle}</strong>

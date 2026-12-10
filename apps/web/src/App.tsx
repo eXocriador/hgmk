@@ -450,6 +450,11 @@ function AdminLogin({ returnTo, refusal, reload }: { returnTo: string; refusal: 
     navigate(returnTo, { replace: true });
   };
   const unavailable = failed || info?.signIn === 'unavailable';
+  // With a provider and nothing to explain: straight to its sign-in page. A refusal waits for a click, so no loop.
+  const handOver = info?.auth.mode === 'oidc' && !info.user && !unavailable && refusal === null ? providerUrl(info.auth.start, returnTo) : null;
+  useEffect(() => {
+    if (handOver) window.location.replace(handOver);
+  }, [handOver]);
   const notice = unavailable
     ? { tone: 'error' as const, text: si.unavailable }
     : refusal !== null && !info?.user
@@ -463,7 +468,7 @@ function AdminLogin({ returnTo, refusal, reload }: { returnTo: string; refusal: 
         <p className="text-sm text-ink-secondary">
           {si.signedInAs} <strong className="text-ink">{info.user.email}</strong>, {si.noAccess}
         </p>
-        <Button className="h-11 w-full" onClick={() => void auth.signOut().finally(() => window.location.reload())}>
+        <Button className="h-11 w-full" onClick={() => void auth.signOut().finally(() => window.location.assign('/'))}>
           {si.signOut}
         </Button>
       </div>
@@ -471,6 +476,8 @@ function AdminLogin({ returnTo, refusal, reload }: { returnTo: string; refusal: 
   else if (info?.auth.mode === 'token') door = <TokenForm signIn={auth.signInWithToken} onSignedIn={signedIn} strings={si} />;
   else if (info?.auth.mode === 'oidc')
     door = <ProviderDoor href={providerUrl(info.auth.start, returnTo)} label={info.auth.label} strings={si} disabled={unavailable} />;
+
+  if (handOver || (!info && !failed && refusal === null)) return <Splash />;
 
   return (
     <SignInScreen

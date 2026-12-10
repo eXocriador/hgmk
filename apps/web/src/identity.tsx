@@ -99,7 +99,7 @@ export function LookEditor({ value, onChange, compact }: { value: Look; onChange
             aria-checked={value.color === c}
             aria-label={c}
             onClick={() => onChange({ ...value, color: c })}
-            className={cn('size-8 rounded-full transition active:scale-90', value.color === c ? 'ring-2 ring-ink ring-offset-2 ring-offset-raised' : 'hover:scale-110')}
+            className={cn('size-8 rounded-full transition active:scale-90', value.color === c ? 'ring-2 ring-ink ring-offset-2 ring-offset-raised' : 'hover:ring-2 hover:ring-line-strong hover:ring-offset-2 hover:ring-offset-raised')}
             style={{ background: COLORS[c] }}
           />
         ))}
