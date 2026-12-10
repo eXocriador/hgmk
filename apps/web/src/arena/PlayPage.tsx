@@ -1,4 +1,5 @@
 import { Button } from '../ui/button';
+import { Select } from '../ui/select';
 import { Card } from '../ui/card';
 import { cn } from '../ui/cn';
 import { PIN_LENGTH, randomLook, UNSCORED, type GameMode, type Look, type PlayerState } from '@hgmk/protocol';
@@ -11,7 +12,6 @@ import { call, rememberedPin, rememberPin, useArenaSocket, useCountdown, type Ar
 import { formatPoints } from '../lib/format';
 import { setPlayerToken, playerToken } from '../lib/player';
 import { LookEditor, PlayerAvatar } from '../identity';
-import { selectClass } from '../ui';
 import { AnswerInput, CorrectAnswer, QuestionImage, Timer, type Draft } from './parts';
 import { Podium } from './podium';
 import { SiteName, Wordmark } from '../brand';
@@ -286,12 +286,12 @@ function TeamSelect({ teams, value, onChange }: { teams: string[]; value: string
   return (
     <label className="grid gap-1.5 text-sm text-ink-secondary">
       {t.team}
-      <select className={selectClass} value={value ?? ''} onChange={(e) => onChange(e.target.value)}>
+      <Select aria-label={t.team} value={value ?? ''} onChange={(e) => onChange(e.target.value)}>
         <option value="">{t.pickTeam}</option>
         {teams.map((t) => (
           <option key={t}>{t}</option>
         ))}
-      </select>
+      </Select>
     </label>
   );
 }

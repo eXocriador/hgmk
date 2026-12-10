@@ -1,4 +1,5 @@
 import { Button } from '../ui/button';
+import { Select } from '../ui/select';
 import { Card } from '../ui/card';
 import { cn } from '../ui/cn';
 import { ArrowRight, Crown, Gamepad2, Ghost, Play, Trophy, Users } from 'lucide-react';
@@ -8,7 +9,7 @@ import { type GameSummary, type Lobby, type PastEvent, type PracticeItem, type Q
 import { PlayerAvatar } from '../identity';
 import { call, connectArena } from '../lib/arena';
 import { formatDate, formatPoints, plural } from '../lib/format';
-import { DateBlock, Empty, ErrorNote, Loaded, Loading, SkeletonGrid, PageHeader, Section, Segmented, TabPanel, isAdmin, selectClass, textareaClass, useSession } from '../ui';
+import { DateBlock, Empty, ErrorNote, Loaded, Loading, SkeletonGrid, PageHeader, Section, Segmented, TabPanel, isAdmin, textareaClass, useSession } from '../ui';
 import { useApi } from '../lib/data';
 import { events, forms, home } from '../i18n/uk';
 import { arenaPage as ap } from '../i18n/uk.pages';
@@ -96,21 +97,21 @@ function HostLauncher() {
             <div className="grid gap-3 sm:grid-cols-[2fr_1fr_auto] sm:items-end">
               <label className="grid gap-1 text-sm text-ink-secondary">
                 {ap.quiz}
-                <select className={selectClass} value={quizId} onChange={(e) => setQuizId(e.target.value)}>
+                <Select aria-label={ap.quiz} value={quizId} onChange={(e) => setQuizId(e.target.value)}>
                   <option value="">{ap.choose}</option>
                   {list.map((q) => (
                     <option key={q.id} value={q.id}>
                       {ap.quizOption(q.title, q.count, !q.published)}
                     </option>
                   ))}
-                </select>
+                </Select>
               </label>
               <label className="grid gap-1 text-sm text-ink-secondary">
                 {ap.mode}
-                <select className={selectClass} value={mode} onChange={(e) => setMode(e.target.value as 'solo' | 'teams')}>
+                <Select aria-label={ap.mode} value={mode} onChange={(e) => setMode(e.target.value as 'solo' | 'teams')}>
                   <option value="solo">{ap.solo}</option>
                   <option value="teams">{ap.teams}</option>
-                </select>
+                </Select>
               </label>
               <Button variant="primary" disabled={!quizId || busy} onClick={start}>
                 {ap.openLobby}

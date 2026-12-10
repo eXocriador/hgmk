@@ -197,5 +197,3 @@ export function Loaded<T>({ state, children, skeleton }: { state: { data: T | nu
 export const textareaClass =
   'w-full min-w-0 rounded-control border border-line bg-sunken px-3 py-2 text-sm text-ink placeholder:text-ink-tertiary focus-visible:outline-2 focus-visible:outline-focus';
 
-export const selectClass =
-  'h-10 w-full min-w-0 rounded-control border border-line bg-sunken px-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-focus';

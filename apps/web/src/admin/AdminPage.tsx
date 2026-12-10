@@ -1,4 +1,5 @@
 import { Button } from '../ui/button';
+import { Select } from '../ui/select';
 import { Card } from '../ui/card';
 import { cn } from '../ui/cn';
 import { ConfirmDialog } from '../ui/dialog';
@@ -9,7 +10,7 @@ import { useState, type ReactNode } from 'react';
 import { Link, useLocation, useParams } from 'wouter';
 import { del, get, post, put, upload, type EventItem, type Material, type PageSummary, type Page, type Post, type QuizSummary } from '../api';
 import { formatDate, formatDateTime, fromLocalInput, toLocalInput } from '../lib/format';
-import { Empty, ErrorNote, Loaded, PageHeader, selectClass, textareaClass, useAction } from '../ui';
+import { Empty, ErrorNote, Loaded, PageHeader, textareaClass, useAction } from '../ui';
 import { useApi } from '../lib/data';
 import { adminCommon as ac, adminEvents as ae, adminMaterials as am, adminPages as ap, adminPosts as apo, adminQuizzes as aq } from '../i18n/uk.admin';
 import { valentines as vt } from '../i18n/uk.valentines';
@@ -466,13 +467,13 @@ function MaterialForm({ known, onDone }: { known: Material[]; onDone: () => void
     <Card padding="md" className="grid gap-3">
       <div className="grid gap-3 sm:grid-cols-[2fr_1fr_2fr]">
         <Input list="specialties" value={specialty} onChange={(e) => setSpecialty(e.target.value)} placeholder={am.specialty} />
-        <select className={selectClass} value={course} onChange={(e) => setCourse(Number(e.target.value))}>
+        <Select aria-label={am.course(course)} value={course} onChange={(e) => setCourse(Number(e.target.value))}>
           {[1, 2, 3, 4].map((c) => (
             <option key={c} value={c}>
               {am.course(c)}
             </option>
           ))}
-        </select>
+        </Select>
         <Input list="subjects" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder={am.subject} />
         <datalist id="specialties">{specialties.map((s) => <option key={s} value={s}>{s}</option>)}</datalist>
         <datalist id="subjects">{subjects.map((s) => <option key={s} value={s}>{s}</option>)}</datalist>

@@ -145,6 +145,22 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* A desktop page never bounces or pulls to refresh; a phone keeps its native feel. */
+@media (pointer: fine) {
+  html {
+    overscroll-behavior-y: none;
+  }
+}
+
+/* The open list of Select/Listbox fades in. */
+@theme {
+  --animate-fade: list-fade 0.14s var(--ease-out) backwards;
+}
+@keyframes list-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 /* Motion: one character site-wide, short (<=350 ms), eased, no bounce.
    With reduced motion requested there is none at all. */
 :root {

@@ -1,9 +1,10 @@
 import { Input } from '../ui/field';
+import { Select } from '../ui/select';
 import { Download, ExternalLink, FileText, FolderOpen, Link2, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import type { Material } from '../api';
 import { formatSize } from '../lib/format';
-import { Empty, Loaded, PageHeader, selectClass } from '../ui';
+import { Empty, Loaded, PageHeader } from '../ui';
 import { useApi } from '../lib/data';
 import { materials as mt } from '../i18n/uk.pages';
 
@@ -39,20 +40,20 @@ function Browser({ materials }: { materials: Material[] }) {
   return (
     <>
       <div className="grid gap-3 sm:grid-cols-[2fr_1fr_3fr]">
-        <select className={selectClass} value={specialty} onChange={(e) => setSpecialty(e.target.value)} aria-label={mt.specialty}>
+        <Select value={specialty} onChange={(e) => setSpecialty(e.target.value)} aria-label={mt.specialty}>
           <option value="">{mt.allSpecialties}</option>
           {specialties.map((s) => (
             <option key={s}>{s}</option>
           ))}
-        </select>
-        <select className={selectClass} value={course} onChange={(e) => setCourse(e.target.value)} aria-label={mt.course}>
+        </Select>
+        <Select value={course} onChange={(e) => setCourse(e.target.value)} aria-label={mt.course}>
           <option value="">{mt.allCourses}</option>
           {[1, 2, 3, 4].map((c) => (
             <option key={c} value={c}>
               {mt.courseN(c)}
             </option>
           ))}
-        </select>
+        </Select>
         <label className="relative">
           <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-tertiary" />
           <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={mt.search} className="pl-9" aria-label={mt.searchLabel} />

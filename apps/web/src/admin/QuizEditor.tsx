@@ -1,4 +1,5 @@
 import { Button } from '../ui/button';
+import { Select } from '../ui/select';
 import { Card } from '../ui/card';
 import { cn } from '../ui/cn';
 import { Input } from '../ui/field';
@@ -12,7 +13,7 @@ import { MapPick } from '../arena/lazy-map';
 import { answerStyle, Shape } from '../arena/parts';
 import { quizEditor as qe } from '../i18n/uk';
 import { adminCommon as ac, quizEditorMore as qm } from '../i18n/uk.admin';
-import { ErrorNote, Loaded, selectClass, textareaClass, useAction } from '../ui';
+import { ErrorNote, Loaded, textareaClass, useAction } from '../ui';
 import { useApi } from '../lib/data';
 import { currentSite } from '../lib/site';
 
@@ -153,10 +154,11 @@ function Editor({ initial }: { initial: Quiz }) {
         </label>
         <label className="flex flex-wrap items-center gap-2 text-sm">
           {qm.theme}
-          <select
+          <Select
+            aria-label={qm.theme}
             value={quiz.theme ?? ''}
             onChange={(e) => update({ theme: (e.target.value || null) as QuizTheme | null })}
-            className={cn(selectClass, 'w-auto')}
+            className="w-auto"
           >
             <option value="">{qm.themeDefault}</option>
             {QUIZ_THEMES.map((t) => (
@@ -164,7 +166,7 @@ function Editor({ initial }: { initial: Quiz }) {
                 {QUIZ_THEME_LABEL[t]}
               </option>
             ))}
-          </select>
+          </Select>
         </label>
       </Card>
 
@@ -226,13 +228,13 @@ function QuestionCard({
     <Card padding="md" className={cn('grid gap-3', problem && 'border-caution/60')}>
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-bold text-ink-tertiary tabular-nums">{index + 1}</span>
-        <select className={cn(selectClass, 'h-8 w-auto')} aria-label={qe.type} value={q.type} onChange={(e) => onChange(convert(q, e.target.value as QuestionType))}>
+        <Select size="sm" className="w-auto" aria-label={qe.type} value={q.type} onChange={(e) => onChange(convert(q, e.target.value as QuestionType))}>
           {QUESTION_TYPES.map((t) => (
             <option key={t} value={t}>
               {QUESTION_TYPE_LABEL[t]}
             </option>
           ))}
-        </select>
+        </Select>
         <label className="flex items-center gap-1 text-sm text-ink-secondary">
           <Input size="sm" className="w-16" inputMode="numeric" aria-label={qe.time} value={String(q.time)} onChange={(e) => set({ time: Number(e.target.value.replace(/\D/g, '')) || 0 })} />
           {qe.seconds}
