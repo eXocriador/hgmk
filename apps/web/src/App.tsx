@@ -42,8 +42,8 @@ import { valentines as vt } from './i18n/uk.valentines';
 import { Wordmark } from './brand';
 import { shell, signIn as si, sitePages } from './i18n/uk';
 import { ProviderDoor, SignInScreen, TokenForm } from './ui/sign-in';
-import { prefetch, usePending } from './lib/data';
-import { AnimatePresence, motion, MotionConfig } from 'motion/react';
+import { prefetch } from './lib/data';
+import { motion, MotionConfig } from 'motion/react';
 import { Loading, SessionContext } from './ui';
 import { LoginBackdrop } from './LoginBackdrop';
 import { nav as navText } from './i18n/uk';
@@ -277,7 +277,6 @@ function Shell({ me, children }: { me: Me; children: ReactNode }) {
             </Link>
           )}
         </div>
-        <Progress />
       </header>
 
       <main id="main" className="mx-auto w-full max-w-6xl min-w-0 px-4 pt-6 pb-28 sm:pt-10 lg:pb-20">
@@ -369,32 +368,6 @@ function TabLink({ item, active }: { item: NavItem; active: boolean }) {
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const SPRING = { type: 'spring', stiffness: 500, damping: 40, mass: 0.8 } as const;
-
-/**
- * Thin bar under the header while loading. Delayed (fast responses don't
- * flash) and runs to the end before disappearing.
- */
-function Progress() {
-  const busy = usePending();
-  const [shown, setShown] = useState(false);
-  useEffect(() => {
-    if (!busy) return setShown(false);
-    const t = setTimeout(() => setShown(true), 150);
-    return () => clearTimeout(t);
-  }, [busy]);
-  return (
-    <AnimatePresence>
-      {shown && (
-        <motion.div
-          className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-accent"
-          initial={{ scaleX: 0, opacity: 1 }}
-          animate={{ scaleX: 0.85, transition: { duration: 2.5, ease: [0.1, 0.6, 0.3, 1] } }}
-          exit={{ scaleX: 1, opacity: 0, transition: { duration: 0.3 } }}
-        />
-      )}
-    </AnimatePresence>
-  );
-}
 
 /** First session request: the mark fades in only if the wait is noticeable. */
 function Splash() {
