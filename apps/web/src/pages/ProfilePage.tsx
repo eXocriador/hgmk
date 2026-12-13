@@ -53,7 +53,7 @@ export function ProfilePage() {
                 }}
               />
               <ErrorNote error={error} />
-              <Button type="submit" variant="primary" disabled={busy || !changed || look.name.trim().length < 2}>
+              <Button type="submit" variant="primary" disabled={busy || !changed} reason={look.name.trim().length < 2 && t.nameShort}>
                 {saved ? t.saved : player ? t.save : t.create}
               </Button>
             </form>

@@ -304,7 +304,7 @@ function Shell({ me, children }: { me: Me; children: ReactNode }) {
             {shell.privacy}
           </Link>
           <a className="font-semibold hover:text-ink" href="/third-party-licenses.txt">
-            Licences
+            {shell.licences}
           </a>
         </div>
       </footer>

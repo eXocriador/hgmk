@@ -58,7 +58,8 @@
   --surface-chip: light-dark(#dbe4e7, #1c3340);
 
   --line: light-dark(rgb(12 40 54 / 0.1), rgb(255 255 255 / 0.08));
-  --line-strong: light-dark(rgb(12 40 54 / 0.2), rgb(255 255 255 / 0.15));
+  /* The edge of a field or control: 3:1 on page, raised and lift (WCAG 1.4.11, tokens.test.ts). */
+  --line-strong: light-dark(rgb(12 40 54 / 0.55), rgb(255 255 255 / 0.37));
 
   --text-primary: light-dark(#0c1d27, #e5eef2);
   --text-secondary: light-dark(#445965, #a6b7c0);
@@ -385,3 +386,25 @@ body {
   color: var(--stage-ink);
 }
 .valentine-text { overflow-wrap: anywhere; white-space: pre-line; }
+
+/* The boot mark: index.html's <img data-boot> beside #root. Nothing for 800 ms; then the mark fades in, and the first
+   frame takes it away. */
+@keyframes boot-in {
+  from {
+    opacity: 0;
+  }
+}
+@layer base {
+  [data-boot] {
+    position: fixed;
+    inset: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: auto;
+    pointer-events: none;
+    animation: boot-in 0.24s ease-out 800ms backwards;
+  }
+  #root:not(:empty) ~ [data-boot] {
+    display: none;
+  }
+}

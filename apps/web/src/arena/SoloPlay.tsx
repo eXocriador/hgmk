@@ -403,7 +403,8 @@ function NameEdit({ me, onDone }: { me: Player; onDone: (p: Player) => void }) {
       <LookEditor value={look} onChange={setLook} compact />
       <Button
         variant="primary"
-        disabled={busy || look.name.trim().length < 2}
+        disabled={busy}
+        reason={look.name.trim().length < 2 && t.nameShort}
         onClick={async () => {
           setBusy(true);
           try {

@@ -2,15 +2,14 @@ import { units } from '../i18n/uk';
 
 const TZ = 'Europe/Kyiv';
 
-const dateFmt = new Intl.DateTimeFormat('uk-UA', { timeZone: TZ, day: 'numeric', month: 'long' });
-const dateYearFmt = new Intl.DateTimeFormat('uk-UA', { timeZone: TZ, day: 'numeric', month: 'long', year: 'numeric' });
-const timeFmt = new Intl.DateTimeFormat('uk-UA', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
+// The house format (owner, 2026-12-13): `13.12.2026`, `13.12.2026, 14:05`, 24 h.
+const dateFmt = new Intl.DateTimeFormat('uk-UA', { timeZone: TZ, day: '2-digit', month: '2-digit', year: 'numeric' });
+const timeFmt = new Intl.DateTimeFormat('uk-UA', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
 const weekdayFmt = new Intl.DateTimeFormat('uk-UA', { timeZone: TZ, weekday: 'short' });
 
-export function formatDate(iso: string, withYear = false): string {
+export function formatDate(iso: string): string {
   const d = new Date(iso);
-  const sameYear = d.getFullYear() === new Date().getFullYear();
-  return (withYear || !sameYear ? dateYearFmt : dateFmt).format(d);
+  return Number.isNaN(d.getTime()) ? '—' : dateFmt.format(d);
 }
 
 const dayNumFmt = new Intl.DateTimeFormat('uk-UA', { timeZone: TZ, day: 'numeric' });
@@ -22,11 +21,11 @@ export const formatDayNumber = (iso: string) => dayNumFmt.format(new Date(iso));
 export const formatMonthShort = (iso: string) => monthShortFmt.format(new Date(iso)).replace('.', '');
 export const formatLongDay = (d: Date = new Date()) => longDayFmt.format(d);
 
-export const formatTime = (iso: string) => timeFmt.format(new Date(iso));
+export const formatTime = (iso: string) => (Number.isNaN(Date.parse(iso)) ? '—' : timeFmt.format(new Date(iso)));
 export const formatWeekday = (iso: string) => weekdayFmt.format(new Date(iso));
 export const formatDateTime = (iso: string) => `${formatDate(iso)}, ${formatTime(iso)}`;
 
-export const formatDay = (day: string) => dateFmt.format(new Date(`${day}T12:00:00Z`));
+export const formatDay = (day: string) => formatDate(`${day}T12:00:00Z`);
 
 export function formatSize(bytes: number): string {
   if (bytes < 1024) return units.bytes(bytes);

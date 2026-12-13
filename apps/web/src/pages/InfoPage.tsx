@@ -57,7 +57,7 @@ export function InfoPage({ slug }: { slug?: string }) {
                   >
                     <h2 className="font-display text-2xl font-medium tracking-tight">{data.page.title}</h2>
                     <Markdown text={data.page.body} />
-                    <p className="border-t border-line pt-3 text-xs text-ink-tertiary">{info.updated(formatDate(data.page.updated_at, true))}</p>
+                    <p className="border-t border-line pt-3 text-xs text-ink-tertiary">{info.updated(formatDate(data.page.updated_at))}</p>
                   </article>
                 )
               }

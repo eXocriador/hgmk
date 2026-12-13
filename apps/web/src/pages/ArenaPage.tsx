@@ -253,7 +253,7 @@ function RatingView() {
   return (
     <Loaded state={state} skeleton={<Loading rows={5} className="h-12" />}>
       {(r) => (
-        <Section title={ap.since(formatDate(r.since, true))} className="max-w-3xl">
+        <Section title={ap.since(formatDate(r.since))} className="max-w-3xl">
           {r.people.length === 0 ? (
             <Empty icon={Trophy}>{ap.ratingEmpty}</Empty>
           ) : (

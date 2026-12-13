@@ -1,7 +1,8 @@
 import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
-import type { ComponentProps } from 'react';
+import { useId, type ComponentProps, type MouseEvent } from 'react';
 import { cn } from './cn';
+import { Tooltip } from './tooltip';
 
 /**
  * The button. State is colour, not a box that appears: hover brightens the fill or lifts the ground, it never adds a
@@ -18,15 +19,15 @@ export const buttonVariants = cva(
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
   ],
   {
-    // `not-disabled:hover:`, not `enabled:hover:`: `:enabled` never matches an `<a>`, so a link rendered through
+    // `not-disabled:not-aria-disabled:hover:`, not `enabled:hover:`: `:enabled` never matches an `<a>`, so a link rendered through
     // `asChild` would lose its hover.
     variants: {
       variant: {
-        primary: 'bg-accent text-on-accent not-disabled:hover:bg-accent-bright',
-        secondary: 'border border-line bg-raised text-ink not-disabled:hover:bg-lift',
-        ghost: 'text-ink-secondary not-disabled:hover:bg-lift not-disabled:hover:text-ink',
-        danger: 'bg-critical text-on-critical not-disabled:hover:opacity-90',
-        link: 'text-accent underline underline-offset-2 not-disabled:hover:text-accent-bright',
+        primary: 'bg-accent text-on-accent not-disabled:not-aria-disabled:hover:bg-accent-bright',
+        secondary: 'border border-line bg-raised text-ink not-disabled:not-aria-disabled:hover:bg-lift',
+        ghost: 'text-ink-secondary not-disabled:not-aria-disabled:hover:bg-lift not-disabled:not-aria-disabled:hover:text-ink',
+        danger: 'bg-critical text-on-critical not-disabled:not-aria-disabled:hover:opacity-90',
+        link: 'text-accent underline underline-offset-2 not-disabled:not-aria-disabled:hover:text-accent-bright',
       },
       size: {
         sm: 'h-8 px-3 text-sm',
@@ -42,10 +43,31 @@ export const buttonVariants = cva(
 
 export interface ButtonProps extends ComponentProps<'button'>, VariantProps<typeof buttonVariants> {
   asChild?: boolean;
+  /** Why the action cannot run now: the button stays focusable and looks off, a click does nothing, the reason shows. */
+  reason?: string | false | null | undefined;
 }
 
-export function Button({ className, variant, size, asChild = false, type, ...props }: ButtonProps) {
-  if (asChild) return <Slot className={cn(buttonVariants({ variant, size }), className)} {...props} />;
+export function Button({ className, variant, size, asChild = false, type, reason, disabled, onClick, children, ...props }: ButtonProps) {
+  const id = useId();
+  const face = cn(buttonVariants({ variant, size }), className);
+  if (asChild) return <Slot className={face} onClick={onClick} {...props}>{children}</Slot>;
   // `type="button"` by default: a button inside a form must not submit it unless asked to.
-  return <button type={type ?? 'button'} className={cn(buttonVariants({ variant, size }), className)} {...props} />;
+  if (!reason)
+    return (
+      <button type={type ?? 'button'} className={face} disabled={disabled} onClick={onClick} {...props}>
+        {children}
+      </button>
+    );
+  // A click, Enter or Space, and a form's implicit submit all arrive here as a click.
+  const block = (event: MouseEvent<HTMLButtonElement>) => event.preventDefault();
+  return (
+    <Tooltip text={reason}>
+      <button type={type ?? 'button'} className={face} {...props} aria-disabled="true" aria-describedby={`${id}-reason`} onClick={block}>
+        {children}
+        <span id={`${id}-reason`} hidden>
+          {reason}
+        </span>
+      </button>
+    </Tooltip>
+  );
 }

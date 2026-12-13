@@ -18,7 +18,7 @@ export const home = {
   past: 'Минулі заходи',
   archive: 'Архів',
   participants: 'Учасників',
-  play: 'Грати за PIN',
+  play: 'Увійти у вікторину',
   archiveLink: 'Події коледжу',
   weatherNow: (city: string) => `${city} зараз`,
   week: (city: string) => `Останні 7 днів, ${city}`,
@@ -94,6 +94,7 @@ export const arena = {
 
 /** The app shell: the header link, the server-down screen, the footer. */
 export const shell = {
+  licences: 'Ліцензії',
   toHome: (wordmark: string) => `${wordmark} — на головну`,
   serverDown: 'Сервер не відповідає. Спробуйте за хвилину.',
   privacy: 'Приватність',
@@ -119,8 +120,8 @@ export const nav = {
   profile: 'Профіль',
   profileOf: (name: string) => `${name} — профіль`,
   more: 'Ще',
-  pin: 'PIN',
-  pinMore: ' гри',
+  pin: 'Увійти',
+  pinMore: ' за PIN',
 } as const;
 
 /** Words shared by many screens: fallbacks of errors, loading, "all". */
@@ -141,6 +142,7 @@ export const units = {
 
 /** The profile page. */
 export const profile = {
+  nameShort: 'Ім’я — щонайменше 2 літери',
   title: 'Профіль',
   lead: 'Так вас бачать інші в іграх, рейтингах і лізі.',
   look: "Ім'я та аватарка",

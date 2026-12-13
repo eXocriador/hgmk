@@ -62,6 +62,7 @@ export const play = {
 
 /** The event's solo quiz (`/play` without a PIN) and its live leaderboard (`/play/top`). */
 export const solo = {
+  nameShort: 'Ім’я — щонайменше 2 літери',
   retry: 'Спробувати ще',
   quiz: 'Вікторина',
   questionForms: ['питання', 'питання', 'питань'],

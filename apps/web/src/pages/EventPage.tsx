@@ -25,7 +25,7 @@ export function EventPage({ id }: { id: string }) {
             <PageHeader title={event.title} lead={event.description || undefined} />
           </div>
           <dl className="grid grid-cols-2 gap-x-8 gap-y-5 border-y border-line py-5 sm:flex sm:flex-wrap sm:gap-x-12">
-            <Fact label={t.date} value={formatDate(event.held_at, true)} className="col-span-2 sm:col-span-1" />
+            <Fact label={t.date} value={formatDate(event.held_at)} className="col-span-2 sm:col-span-1" />
             <Fact label={plural(event.participants, ...forms.participants)} value={event.participants} />
             <Fact label={t.finished} value={event.finished} />
             <Fact label={plural(event.answers, ...forms.answers)} value={event.answers} />

@@ -229,7 +229,7 @@ function ArenaPanel({ home }: { home: Home }) {
         <Link href={`/arena/events/${lead.id}`} className="group grid gap-3 rounded-control transition-colors duration-150">
           <div className="flex items-baseline justify-between gap-3">
             <strong className="font-display text-lg font-medium tracking-tight group-hover:text-accent">{lead.title}</strong>
-            <span className="shrink-0 text-sm text-ink-tertiary">{formatDate(lead.held_at, true)}</span>
+            <span className="shrink-0 text-sm text-ink-tertiary">{formatDate(lead.held_at)}</span>
           </div>
           {lead.top.length > 0 && (
             <ol className="grid gap-1.5">
@@ -274,7 +274,8 @@ function describe(code: number): [string, LucideIcon] {
   return [weather.cloudy, Cloud];
 }
 
-const deg = (x: number) => `${x > 0 ? '+' : ''}${Math.round(x)}°`;
+// A sign only on what rounds above zero: never `+0°`.
+const deg = (x: number) => `${Math.round(x) > 0 ? '+' : ''}${Math.round(x) || 0}°`;
 const weekday = new Intl.DateTimeFormat('uk-UA', { weekday: 'short', timeZone: 'UTC' });
 
 function WeatherNow({ weather, week }: { weather: Weather | null; week: Home['week'] }) {
@@ -315,7 +316,9 @@ function WeekChart({ week }: { week: Home['week'] }) {
   return (
     <figure className="grid gap-2 border-t border-deep-line pt-4">
       <figcaption className="text-sm font-semibold text-deep-ink-secondary">{t.week(city)}</figcaption>
-      <ol className="grid grid-cols-7 gap-1.5">
+      <ol className="relative grid grid-cols-7 gap-1.5">
+        {/* The zero line, when the week crosses it: what is above reads as warm, below as frost. */}
+        {lo < 0 && hi > 0 && <li aria-hidden="true" className="pointer-events-none absolute inset-x-0 border-t border-dashed border-deep-line" style={{ top: (hi / span) * H + 17 }} />}
         {week.map((d, i) => {
           const top = ((hi - d.t_max) / span) * H;
           const height = Math.max(((d.t_max - d.t_min) / span) * H, 4);
