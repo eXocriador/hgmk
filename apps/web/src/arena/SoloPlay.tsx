@@ -64,6 +64,20 @@ export function SoloPlay({ info, onNoEvent }: { info: PlayInfo; onNoEvent: () =>
   const [points, setPoints] = useState(info.run?.points ?? 0);
   const [correct, setCorrect] = useState(info.run?.correct ?? 0);
 
+  const ask = useCallback(async () => {
+    setError(null);
+    try {
+      const r = await post<Asked | { done: true }>('/api/play/question', {});
+      if (r.done) setStage({ kind: 'final' });
+      else {
+        setPoints(r.points);
+        setStage({ kind: 'question', q: r });
+      }
+    } catch (e) {
+      setError(e instanceof Error ? e.message : c.error);
+    }
+  }, []);
+
   useEffect(() => {
     if (!info.event) return onNoEvent();
     if (!playerToken()) {
@@ -82,20 +96,6 @@ export function SoloPlay({ info, onNoEvent }: { info: PlayInfo; onNoEvent: () =>
       () => setStage({ kind: 'intro' }),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const ask = useCallback(async () => {
-    setError(null);
-    try {
-      const r = await post<Asked | { done: true }>('/api/play/question', {});
-      if (r.done) setStage({ kind: 'final' });
-      else {
-        setPoints(r.points);
-        setStage({ kind: 'question', q: r });
-      }
-    } catch (e) {
-      setError(e instanceof Error ? e.message : c.error);
-    }
   }, []);
 
   const answer = useCallback(async (q: Asked, a: Draft | null) => {
