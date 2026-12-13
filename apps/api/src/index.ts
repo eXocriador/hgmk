@@ -12,7 +12,7 @@ import { seedDemo } from './demo/seed.js';
 import { readEnv, type Env } from './env.js';
 import { calendarName } from './i18n/uk.js';
 import { createLogger } from './lib/log.js';
-import { scrubEvent } from './lib/sentry.js';
+import { DATA_COLLECTION, scrubEvent } from './lib/sentry.js';
 import { arenaRoutes } from './routes/arena.js';
 import { SESSION_COOKIE, type RouteDeps } from './routes/context.js';
 import { homeRoutes } from './routes/home.js';
@@ -52,7 +52,7 @@ configureLeague(site.league);
 
 const { logger, logInfo, logWarn, logError } = createLogger({ service: 'hgmk-api', level: env.logLevel });
 if (env.sentryDsn) {
-  Sentry.init({ dsn: env.sentryDsn, release: env.version, environment: env.production ? 'production' : 'development', sendDefaultPii: false, beforeSend: scrubEvent });
+  Sentry.init({ dsn: env.sentryDsn, release: env.version, environment: env.production ? 'production' : 'development', dataCollection: DATA_COLLECTION, beforeSend: scrubEvent });
 }
 const captureException = (error: unknown, context: Record<string, unknown>) => {
   logWarn(String(context.event ?? 'error'), { ...context, err: error instanceof Error ? error.message : String(error) });
