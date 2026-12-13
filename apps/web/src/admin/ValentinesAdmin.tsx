@@ -3,6 +3,7 @@ import { cn } from '../ui/cn';
 import { ConfirmDialog } from '../ui/dialog';
 import { Field, Input } from '../ui/field';
 import { Tag } from '../ui/tag';
+import { Tooltip } from '../ui/tooltip';
 import { Check, EyeOff, Heart, Music, Presentation, RotateCcw, Trash2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
@@ -124,9 +125,11 @@ function Item({ item, onChange }: { item: AdminValentine; onChange: () => Promis
     >
       <div className="flex items-center gap-2.5">
         <PlayerAvatar color={item.author.color} avatar={item.author.avatar} size={30} />
-        <span className="min-w-0 truncate font-semibold" title={item.author.name}>
-          {item.author.name}
-        </span>
+        <Tooltip text={item.author.name}>
+          <span className="min-w-0 truncate font-semibold">
+            {item.author.name}
+          </span>
+        </Tooltip>
         {item.anonymous && <Tag>{t.anonymous}</Tag>}
         <span className="grow" />
         <time className="shrink-0 text-xs text-ink-tertiary tabular-nums">{formatDateTime(item.createdAt)}</time>

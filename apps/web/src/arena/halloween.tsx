@@ -1,4 +1,5 @@
 import { cn } from '../ui/cn';
+import { Tooltip } from '../ui/tooltip';
 import { escaped, toEscape } from '@hgmk/protocol';
 import { DoorOpen, Ghost, KeyRound } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -107,26 +108,28 @@ function Mansion() {
 export function Keys({ correct, scored, large = false, className }: { correct: number; scored: number; large?: boolean; className?: string }) {
   const need = toEscape(scored);
   return (
-    <span className={cn('inline-flex items-center gap-1', className)} title={t.keys(Math.min(correct, need), need)}>
-      {Array.from({ length: need }, (_, i) => {
-        const found = i < correct;
-        return (
-          <motion.span
-            key={`${i}-${found}`}
-            initial={found ? { scale: 0.2, rotate: -90, opacity: 0 } : false}
-            animate={{ scale: 1, rotate: 0, opacity: 1 }}
-            transition={{ type: 'spring', stiffness: 360, damping: 16, delay: i * 0.08 + 0.1 }}
-            className={cn(
-              'grid place-items-center rounded-full border transition-colors',
-              large ? 'size-8' : 'size-5 sm:size-6',
-              found ? 'border-accent/50 bg-accent/20 text-accent shadow-[0_0_12px_rgb(255_140_46/0.55)]' : 'border-line bg-sunken/60 text-ink-muted',
-            )}
-          >
-            <KeyRound className={large ? 'size-4' : 'size-3 sm:size-3.5'} />
-          </motion.span>
-        );
-      })}
-    </span>
+    <Tooltip text={t.keys(Math.min(correct, need), need)}>
+      <span className={cn('inline-flex items-center gap-1', className)} role="img" aria-label={t.keys(Math.min(correct, need), need)}>
+        {Array.from({ length: need }, (_, i) => {
+          const found = i < correct;
+          return (
+            <motion.span
+              key={`${i}-${found}`}
+              initial={found ? { scale: 0.2, rotate: -90, opacity: 0 } : false}
+              animate={{ scale: 1, rotate: 0, opacity: 1 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 16, delay: i * 0.08 + 0.1 }}
+              className={cn(
+                'grid place-items-center rounded-full border transition-colors',
+                large ? 'size-8' : 'size-5 sm:size-6',
+                found ? 'border-accent/50 bg-accent/20 text-accent shadow-[0_0_12px_rgb(255_140_46/0.55)]' : 'border-line bg-sunken/60 text-ink-muted',
+              )}
+            >
+              <KeyRound className={large ? 'size-4' : 'size-3 sm:size-3.5'} />
+            </motion.span>
+          );
+        })}
+      </span>
+    </Tooltip>
   );
 }
 

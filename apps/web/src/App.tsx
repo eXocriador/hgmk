@@ -42,6 +42,7 @@ import { valentines as vt } from './i18n/uk.valentines';
 import { Wordmark } from './brand';
 import { shell, signIn as si, sitePages } from './i18n/uk';
 import { ProviderDoor, SignInScreen, TokenForm } from './ui/sign-in';
+import { Tooltip } from './ui/tooltip';
 import { prefetch } from './lib/data';
 import { motion, MotionConfig } from 'motion/react';
 import { Loading, SessionContext } from './ui';
@@ -260,21 +261,25 @@ function Shell({ me, children }: { me: Me; children: ReactNode }) {
           <span className="grow" />
           <PinButton />
           {!me.player && (
-            <Link href="/profile" title={navText.profile} className="grid size-9 shrink-0 place-items-center rounded-full bg-chip text-ink-secondary ring-1 ring-line hover:ring-line-strong">
-              <UserRound className="size-4" />
-            </Link>
+            <Tooltip text={navText.profile}>
+              <Link href="/profile" aria-label={navText.profile} className="grid size-9 shrink-0 place-items-center rounded-full bg-chip text-ink-secondary ring-1 ring-line hover:ring-line-strong">
+                <UserRound className="size-4" />
+              </Link>
+            </Tooltip>
           )}
           {me.player && (
-            <Link
-              href="/profile"
-              title={navText.profileOf(me.player.name)}
-              className={cn(
-                'shrink-0 rounded-full ring-2 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
-                location.startsWith('/profile') ? 'ring-accent' : 'ring-transparent hover:ring-line-strong',
-              )}
-            >
-              <PlayerAvatar color={me.player.color} avatar={me.player.avatar} size={36} />
-            </Link>
+            <Tooltip text={navText.profileOf(me.player.name)}>
+              <Link
+                href="/profile"
+                aria-label={navText.profileOf(me.player.name)}
+                className={cn(
+                  'shrink-0 rounded-full ring-2 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
+                  location.startsWith('/profile') ? 'ring-accent' : 'ring-transparent hover:ring-line-strong',
+                )}
+              >
+                <PlayerAvatar color={me.player.color} avatar={me.player.avatar} size={36} />
+              </Link>
+            </Tooltip>
           )}
         </div>
       </header>

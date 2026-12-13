@@ -1,4 +1,5 @@
 import { cn } from '../ui/cn';
+import { Tooltip } from '../ui/tooltip';
 import { toEscape } from '@hgmk/protocol';
 import { ArrowRight, Heart, Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudRain, CloudSnow, CloudSun, Crown, Ghost, Sun, Trophy, Users, Wind, type LucideIcon } from 'lucide-react';
 import { type ReactNode } from 'react';
@@ -324,20 +325,22 @@ function WeekChart({ week }: { week: Home['week'] }) {
           const height = Math.max(((d.t_max - d.t_min) / span) * H, 4);
           const wet = d.precip_mm >= 0.5;
           return (
-            <li key={d.day} className="grid justify-items-center gap-1 text-center" title={`${formatDay(d.day)}: ${deg(d.t_max)} / ${deg(d.t_min)}`}>
-              <span className="relative w-full" style={{ height: H + 34 }}>
-                <span className="absolute inset-x-0 text-xs font-semibold tabular-nums" style={{ top }}>{deg(d.t_max)}</span>
-                <span
-                  className="week-bar absolute left-1/2 w-2.5 -translate-x-1/2 rounded-full bg-gradient-to-b from-signal to-[#5cc3dd]"
-                  style={{ top: top + 17, height, animationDelay: `${i * 40}ms` }}
-                />
-                <span className="absolute inset-x-0 text-xs text-deep-ink-secondary tabular-nums" style={{ top: top + 19 + height }}>{deg(d.t_min)}</span>
-              </span>
-              <span className="text-xs font-semibold text-deep-ink-secondary">{weekday.format(new Date(`${d.day}T12:00:00Z`))}</span>
-              <span className={cn('inline-flex h-4 items-center text-[0.65rem] whitespace-nowrap tabular-nums sm:text-[0.7rem]', wet ? 'text-[#86d6ea]' : 'text-transparent')}>
-                {wet ? `${Math.round(d.precip_mm)} ${t.mm}` : '·'}
-              </span>
-            </li>
+            <Tooltip key={d.day} text={`${formatDay(d.day)}: ${deg(d.t_max)} / ${deg(d.t_min)}`}>
+              <li className="grid justify-items-center gap-1 text-center">
+                <span className="relative w-full" style={{ height: H + 34 }}>
+                  <span className="absolute inset-x-0 text-xs font-semibold tabular-nums" style={{ top }}>{deg(d.t_max)}</span>
+                  <span
+                    className="week-bar absolute left-1/2 w-2.5 -translate-x-1/2 rounded-full bg-gradient-to-b from-signal to-[#5cc3dd]"
+                    style={{ top: top + 17, height, animationDelay: `${i * 40}ms` }}
+                  />
+                  <span className="absolute inset-x-0 text-xs text-deep-ink-secondary tabular-nums" style={{ top: top + 19 + height }}>{deg(d.t_min)}</span>
+                </span>
+                <span className="text-xs font-semibold text-deep-ink-secondary">{weekday.format(new Date(`${d.day}T12:00:00Z`))}</span>
+                <span className={cn('inline-flex h-4 items-center text-[0.65rem] whitespace-nowrap tabular-nums sm:text-[0.7rem]', wet ? 'text-[#86d6ea]' : 'text-transparent')}>
+                  {wet ? `${Math.round(d.precip_mm)} ${t.mm}` : '·'}
+                </span>
+              </li>
+            </Tooltip>
           );
         })}
       </ol>

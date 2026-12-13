@@ -4,6 +4,7 @@ import { Card } from '../ui/card';
 import { cn } from '../ui/cn';
 import { Input } from '../ui/field';
 import { Tag } from '../ui/tag';
+import { Tooltip } from '../ui/tooltip';
 import { QUESTION_TYPE_LABEL, QUESTION_TYPES, QUIZ_THEME_LABEL, QUIZ_THEMES, questionProblem, type LatLng, type Question, type QuestionType, type QuizTheme } from '@hgmk/protocol';
 import { ArrowDown, ArrowUp, Copy, ImagePlus, Plus, Trash2, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -239,9 +240,11 @@ function QuestionCard({
           <Input size="sm" className="w-16" inputMode="numeric" aria-label={qe.time} value={String(q.time)} onChange={(e) => set({ time: Number(e.target.value.replace(/\D/g, '')) || 0 })} />
           {qe.seconds}
         </label>
-        <label className="flex items-center gap-1 text-sm text-ink-secondary" title={qm.speedHint}>
-          <input type="checkbox" checked={q.speed} onChange={(e) => set({ speed: e.target.checked })} /> {qm.speed}
-        </label>
+        <Tooltip text={qm.speedHint}>
+          <label className="flex items-center gap-1 text-sm text-ink-secondary">
+            <input type="checkbox" checked={q.speed} onChange={(e) => set({ speed: e.target.checked })} /> {qm.speed}
+          </label>
+        </Tooltip>
         <span className="grow" />
         <Button size="icon" variant="ghost" aria-label={qm.up} disabled={index === 0} onClick={() => onMove(-1)}>
           <ArrowUp className="size-4" />
@@ -331,9 +334,11 @@ function OptionsEditor({
           </span>
           <Input value={o} onChange={(e) => onChange(options.map((x, j) => (j === i ? e.target.value : x)))} placeholder={qe.option(i + 1)} aria-label={qe.option(i + 1)} />
           {toggle && (
-            <label className="flex shrink-0 items-center gap-1 text-xs text-ink-secondary" title={qm.correctAnswer}>
-              <input type="checkbox" aria-label={qe.correct(i + 1)} checked={isCorrect?.(i) ?? false} onChange={() => toggle(i)} /> <span aria-hidden="true">✓</span>
-            </label>
+            <Tooltip text={qm.correctAnswer}>
+              <label className="flex shrink-0 items-center gap-1 text-xs text-ink-secondary">
+                <input type="checkbox" aria-label={qe.correct(i + 1)} checked={isCorrect?.(i) ?? false} onChange={() => toggle(i)} /> <span aria-hidden="true">✓</span>
+              </label>
+            </Tooltip>
           )}
           {options.length > 2 && (
             <Button size="icon" variant="ghost" aria-label={qm.removeOption} onClick={() => onChange(options.filter((_, j) => j !== i))}>
@@ -358,18 +363,20 @@ function NumField({ label, value, onChange, hint }: { label: string; value: numb
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value]);
   return (
-    <label className="grid gap-1 text-sm text-ink-secondary" title={hint}>
-      {label}
-      <Input
-        inputMode="decimal"
-        value={text}
-        onChange={(e) => {
-          setText(e.target.value);
-          const n = Number(e.target.value.replace(',', '.'));
-          if (Number.isFinite(n) && e.target.value.trim() !== '') onChange(n);
-        }}
-      />
-    </label>
+    <Tooltip text={hint}>
+      <label className="grid gap-1 text-sm text-ink-secondary">
+        {label}
+        <Input
+          inputMode="decimal"
+          value={text}
+          onChange={(e) => {
+            setText(e.target.value);
+            const n = Number(e.target.value.replace(',', '.'));
+            if (Number.isFinite(n) && e.target.value.trim() !== '') onChange(n);
+          }}
+        />
+      </label>
+    </Tooltip>
   );
 }
 

@@ -5,6 +5,7 @@ import { cn } from '../ui/cn';
 import { ConfirmDialog } from '../ui/dialog';
 import { Input } from '../ui/field';
 import { Tag } from '../ui/tag';
+import { Tooltip } from '../ui/tooltip';
 import { Copy, Pencil, Pin, Plus, Trash2 } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { Link, useLocation, useParams } from 'wouter';
@@ -83,9 +84,11 @@ function Row({ children, actions }: { children: ReactNode; actions: ReactNode })
 }
 
 const iconBtn = (label: string, icon: ReactNode, onClick: () => void) => (
-  <Button size="icon" variant="ghost" aria-label={label} title={label} onClick={onClick}>
-    {icon}
-  </Button>
+  <Tooltip text={label}>
+    <Button size="icon" variant="ghost" aria-label={label} onClick={onClick}>
+      {icon}
+    </Button>
+  </Tooltip>
 );
 
 function Quizzes() {

@@ -1,4 +1,5 @@
 import { cn } from '../ui/cn';
+import { Tooltip } from '../ui/tooltip';
 import { ArrowLeft, ChevronLeft, ChevronRight, Heart, Maximize, Music, Shuffle } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
@@ -186,19 +187,20 @@ function Valentine({ item }: { item: ShownValentine }) {
 
 function StageButton({ label, onClick, disabled, big, children }: { label: string; onClick: () => void; disabled?: boolean; big?: boolean; children: ReactNode }) {
   return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      onClick={onClick}
-      disabled={disabled}
-      className={cn(
-        'grid place-items-center rounded-full text-stage-ink hover:bg-rose/12 disabled:opacity-30 disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
-        big ? 'size-14 border border-rose-line' : 'size-10',
-        PRESS,
-      )}
-    >
-      {children}
-    </button>
+    <Tooltip text={label}>
+      <button
+        type="button"
+        aria-label={label}
+        onClick={onClick}
+        disabled={disabled}
+        className={cn(
+          'grid place-items-center rounded-full text-stage-ink hover:bg-rose/12 disabled:opacity-30 disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
+          big ? 'size-14 border border-rose-line' : 'size-10',
+          PRESS,
+        )}
+      >
+        {children}
+      </button>
+    </Tooltip>
   );
 }
