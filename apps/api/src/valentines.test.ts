@@ -11,13 +11,14 @@ import { homeRoutes } from './routes/home.js';
 import { playerOf, playerRoutes } from './routes/players.js';
 import { resetValentineLimits, valentineRoutes } from './routes/valentines.js';
 import { buildServer } from './server.js';
+import { testDatabaseUrl } from './testing/db.js';
 
 /**
  * The valentine box against a real Postgres: validation, the moderation gate, and anonymity. Skipped without
- * TEST_DATABASE_URL (`products/hgmk/dbtest.sh`); THE DATABASE IS WIPED.
+ * TEST_DATABASE_URL (`deploy.sh test`, DB_TESTS); THE DATABASE IS WIPED.
  */
 
-const url = process.env.TEST_DATABASE_URL;
+const url = testDatabaseUrl ?? undefined;
 const MIGRATIONS = new URL('../db/migrations/', import.meta.url).pathname;
 const up = (file: string) => {
   const sql = readFileSync(file, 'utf8');
