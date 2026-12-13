@@ -395,7 +395,8 @@ function PinButton({ className }: { className?: string }) {
         className,
       )}
     >
-      <Gamepad2 className="size-4" /> {navText.pin}<span className="hidden sm:inline">{navText.pinMore}</span>
+      <Gamepad2 className="size-4" />
+      <span>{navText.pin}<span className="hidden sm:inline">{navText.pinMore}</span></span>
     </Link>
   );
 }
