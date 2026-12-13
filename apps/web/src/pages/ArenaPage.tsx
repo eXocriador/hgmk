@@ -2,6 +2,7 @@ import { Button } from '../ui/button';
 import { Select } from '../ui/select';
 import { Card } from '../ui/card';
 import { cn } from '../ui/cn';
+import { Tooltip } from '../ui/tooltip';
 import { ArrowRight, Crown, Gamepad2, Ghost, Play, Trophy, Users } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useLocation } from 'wouter';
@@ -197,9 +198,12 @@ function EventArchive() {
                   {e.description && <span className="line-clamp-2 text-sm text-pretty text-ink-secondary">{e.description}</span>}
                 </span>
                 <span className="flex shrink-0 items-center gap-x-4 text-sm text-ink-secondary">
-                  <span className="inline-flex items-center gap-1.5" title={home.participants}>
-                    <Users className="size-4" /> {e.participants}
-                  </span>
+                  <Tooltip text={home.participants}>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="sr-only">{home.participants}: </span>
+                      <Users className="size-4" /> {e.participants}
+                    </span>
+                  </Tooltip>
                   <span className="tabular-nums">{e.answers} {plural(e.answers, ...forms.answers)}</span>
                   <ArrowRight className="size-4 text-accent transition-transform duration-150 group-hover:translate-x-0.5" />
                 </span>

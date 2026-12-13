@@ -2,6 +2,7 @@ import { Button } from '../ui/button';
 import { cn } from '../ui/cn';
 import { ConfirmDialog } from '../ui/dialog';
 import { Field, Input } from '../ui/field';
+import { Tooltip } from '../ui/tooltip';
 import { PLAYER_HEADER } from '@hgmk/protocol';
 import { Film, Heart, ImageIcon, Link2, Music, Paperclip, Trash2, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -203,13 +204,17 @@ function DropForm({ name, onSent }: { name: string; onSent: () => Promise<void> 
                   >
                     <Preview kind={kindOf(file)} src={preview} />
                     <div className="flex items-center gap-2 px-1 text-sm text-ink-secondary">
-                      <span className="min-w-0 grow truncate" title={file.name}>
-                        {file.name}
-                      </span>
+                      <Tooltip text={file.name}>
+                        <span className="min-w-0 grow truncate">
+                          {file.name}
+                        </span>
+                      </Tooltip>
                       <span className="tabular-nums">{formatSize(file.size)}</span>
-                      <Button type="button" size="icon" variant="ghost" aria-label={t.remove} title={t.remove} className={PRESS} onClick={() => setFile(null)}>
-                        <X className="size-4" />
-                      </Button>
+                      <Tooltip text={t.remove}>
+                        <Button type="button" size="icon" variant="ghost" aria-label={t.remove} className={PRESS} onClick={() => setFile(null)}>
+                          <X className="size-4" />
+                        </Button>
+                      </Tooltip>
                     </div>
                   </motion.div>
                 ) : (
@@ -327,9 +332,11 @@ function Mine({ items, open, onChange }: { items: MyValentine[]; open: boolean; 
                   <span className="min-w-0 grow truncate font-semibold">{v.to ? t.forName(v.to) : t.toAll}</span>
                   <span className={cn('text-xs font-semibold', STATUS_TONE[v.status])}>{t.status[v.status]}</span>
                   {open && (
-                    <Button size="icon" variant="ghost" aria-label={t.withdraw} title={t.withdraw} className={PRESS} onClick={() => setAsking(v)}>
-                      <Trash2 className="size-4" />
-                    </Button>
+                    <Tooltip text={t.withdraw}>
+                      <Button size="icon" variant="ghost" aria-label={t.withdraw} className={PRESS} onClick={() => setAsking(v)}>
+                        <Trash2 className="size-4" />
+                      </Button>
+                    </Tooltip>
                   )}
                 </div>
                 {v.body && <p className="valentine-text line-clamp-3 text-sm text-ink-secondary">{v.body}</p>}
